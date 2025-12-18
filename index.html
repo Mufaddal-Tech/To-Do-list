@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Simple To-Do List</title>
+
+    <!-- Basic styling -->
+    <style>
+        body {
+            font-family: Arial;
+            background: orange;
+            padding: 30px;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            max-width: 400px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        .task {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .task span {
+            flex: 1;
+            margin-left: 10px;
+        }
+
+        .done {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        button {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h1>My To-Do List</h1>
+
+        <!-- Input and Add button -->
+        <input id="taskInput" placeholder="Write a task">
+        <button onclick="addTask()">Add</button>
+
+        <p id="counter">0 tasks</p>
+
+        <!-- Tasks will come here -->
+        <div id="taskList"></div>
+    </div>
+
+    <script>
+        // This array will store all tasks
+        let tasks = [];
+
+        // Function to add a new task
+        function addTask() {
+            let input = document.getElementById("taskInput");
+            let text = input.value;
+
+            // If input is empty, stop
+            if (text === "") {
+                return;
+            }
+
+            // Create a task object
+            let task = {
+                text: text,
+                done: false
+            };
+
+            // Save task in array
+            tasks.push(task);
+
+            // Clear input box
+            input.value = "";
+
+            // Show tasks again
+            showTasks();
+        }
+
+        // Function to show all tasks
+        function showTasks() {
+            let list = document.getElementById("taskList");
+            list.innerHTML = "";
+
+            // Loop through all tasks
+            for (let i = 0; i < tasks.length; i++) {
+
+                let taskDiv = document.createElement("div");
+                taskDiv.className = "task";
+
+                // Checkbox
+                let checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                checkbox.checked = tasks[i].done;
+
+                checkbox.onclick = function () {
+                    tasks[i].done = !tasks[i].done;
+                    showTasks();
+                };
+
+                // Task text
+                let text = document.createElement("span");
+                text.innerText = tasks[i].text;
+
+                if (tasks[i].done) {
+                    text.className = "done";
+                }
+
+                // Delete button
+                let del = document.createElement("button");
+                del.innerText = "❌";
+
+                del.onclick = function () {
+                    tasks.splice(i, 1);
+                    showTasks();
+                };
+
+                taskDiv.appendChild(checkbox);
+                taskDiv.appendChild(text);
+                taskDiv.appendChild(del);
+
+                list.appendChild(taskDiv);
+            }
+
+            updateCounter();
+        }
+
+        // Function to update task counter
+        function updateCounter() {
+            let count = 0;
+
+            for (let i = 0; i < tasks.length; i++) {
+                if (!tasks[i].done) {
+                    count++;
+                }
+            }
+
+            document.getElementById("counter").innerText =
+                count + " task" + (count !== 1 ? "s" : "");
+        }
+    </script>
+
+</body>
+
+</html>
